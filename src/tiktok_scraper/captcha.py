@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import random
 
 from playwright.async_api import Page
 
@@ -26,7 +27,7 @@ async def wait_for_captcha_solved(page: Page, timeout_s: int, poll_s: float = 2.
     loop = asyncio.get_running_loop()
     deadline = loop.time() + timeout_s
     while loop.time() < deadline:
-        await asyncio.sleep(poll_s)
+        await asyncio.sleep(poll_s * random.uniform(0.75, 1.25))
         if not await is_captcha_present(page):
             log.warning("[captcha] solved, continuing")
             await asyncio.sleep(1.5)

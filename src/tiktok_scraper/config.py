@@ -37,7 +37,8 @@ class Config:
     wait_home_feed: bool = True
     # A distrusted device id gets empty search bodies: restart the flow, then switch to a fresh profile
     search_rounds: int = 2
-    cold_backoff_s: int = 3
+    backoff_base_s: float = 3.0
+    backoff_cap_s: float = 30.0
     profile_attempts: int = 3
     keep_distrusted_profiles: int = 3
 

@@ -3,7 +3,7 @@ from pathlib import Path
 from tiktok_scraper.browser import classify_launch_error, is_browser_closed
 from tiktok_scraper.config import Config
 from tiktok_scraper.parsers import comments_turned_off
-from tiktok_scraper.scraper import Scraper
+from tiktok_scraper.scraper import Scraper, backoff_delay
 
 
 def test_launch_error_classification():
@@ -42,3 +42,10 @@ def test_archived_profiles_are_pruned(tmp_path: Path):
     remaining = sorted(p.name for p in tmp_path.iterdir())
     assert not profile.exists()
     assert remaining == [".browser-profile.distrusted-20260103_000000_000000", archived.name]
+
+
+def test_backoff_delay_is_exponential_jittered_and_capped():
+    for attempt, (low, high) in {1: (1.5, 3.0), 2: (3.0, 6.0), 3: (6.0, 12.0), 6: (15.0, 30.0)}.items():
+        delays = [backoff_delay(attempt, base_s=3.0, cap_s=30.0) for _ in range(200)]
+        assert all(low <= d <= high for d in delays)
+        assert len({round(d, 3) for d in delays}) > 1

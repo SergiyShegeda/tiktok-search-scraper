@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import logging
+import random
 import shutil
 import time
 from collections.abc import Awaitable, Callable
@@ -30,6 +31,12 @@ from tiktok_scraper.parsers import (
 
 log = logging.getLogger(__name__)
 T = TypeVar("T")
+
+
+def backoff_delay(attempt: int, base_s: float, cap_s: float) -> float:
+    # exponential backoff with equal jitter, so repeated retries don't hit TikTok at fixed intervals
+    ceiling = min(cap_s, base_s * 2 ** (attempt - 1))
+    return ceiling / 2 + random.uniform(0, ceiling / 2)
 
 
 def _now() -> str:
@@ -142,10 +149,18 @@ class Scraper:
                 )
                 return
             archived = self._archive_profile()
-            run.notes.append(f"browser profile distrusted (empty search answers); moved to {archived}")
-            log.info(
-                "profile distrusted; retrying with a fresh profile (%d/%d)", attempt + 1, cfg.profile_attempts
+            delay = backoff_delay(attempt, cfg.backoff_base_s, cfg.backoff_cap_s)
+            run.notes.append(
+                f"browser profile distrusted (empty search answers); moved to {archived}; "
+                f"retried after {delay:.1f}s"
             )
+            log.info(
+                "profile distrusted; retrying with a fresh profile in %.1fs (%d/%d)",
+                delay,
+                attempt + 1,
+                cfg.profile_attempts,
+            )
+            await asyncio.sleep(delay)
 
     async def _scrape(self, page: Page) -> None:
         cfg, run = self.config, self.run_result
@@ -194,12 +209,12 @@ class Scraper:
             except EmptySearchResponse:
                 if round_no == rounds:
                     raise
-                backoff = self.config.cold_backoff_s * round_no
+                backoff = backoff_delay(round_no, self.config.backoff_base_s, self.config.backoff_cap_s)
                 self.run_result.notes.append(
-                    f"empty search answers; waited {backoff}s and restarted from the home page"
+                    f"empty search answers; waited {backoff:.1f}s and restarted from the home page"
                 )
                 log.info(
-                    "empty search answers; waiting %ss, then starting over from home (round %d/%d)",
+                    "empty search answers; waiting %.1fs, then starting over from home (round %d/%d)",
                     backoff,
                     round_no + 1,
                     rounds,

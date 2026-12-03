@@ -165,8 +165,10 @@ What happens in practice:
 3. **Distrusted profiles.** TikTok trusts some new device ids and not others: about half of the fresh
    profiles got empty search answers, and a distrusted profile stayed distrusted on later runs. The
    script detects the empty answers and restarts from the home page once. If that does not help, it
-   **moves the profile aside** (`.browser-profile.distrusted-<ts>`, renamed and never deleted) and
-   retries with a fresh profile, up to 3 profiles in total.
+   **moves the profile aside** (`.browser-profile.distrusted-<ts>`; only the newest 3 archives are kept)
+   and retries with a fresh profile, up to 3 profiles in total. Every retry waits with exponential
+   backoff and jitter (3 s base: 1.5–3 s, then 3–6 s, …, capped at 30 s), so retries never come at
+   fixed intervals. Captcha polling is jittered as well (2 s ± 25 %).
 
    | Situation | Typical duration |
    |---|---|
