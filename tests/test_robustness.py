@@ -49,3 +49,11 @@ def test_backoff_delay_is_exponential_jittered_and_capped():
         delays = [backoff_delay(attempt, base_s=3.0, cap_s=30.0) for _ in range(200)]
         assert all(low <= d <= high for d in delays)
         assert len({round(d, 3) for d in delays}) > 1
+
+
+def test_videos_option_is_limited_to_five(capsys):
+    from tiktok_scraper.cli import EXIT_FATAL, main
+
+    assert main(["--videos", "6"]) == EXIT_FATAL
+    assert main(["--videos", "0"]) == EXIT_FATAL
+    assert "between 1 and 5" in capsys.readouterr().err

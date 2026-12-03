@@ -66,7 +66,7 @@ Saved 5 videos, 83 comments in 12.7s → output/tiktok_travel_20261203_155045.js
 | Option | Default | Description |
 |---|---|---|
 | `--keyword` | `travel` | Search query |
-| `--videos` | `5` | Number of posts from the "Videos" tab |
+| `--videos` | `5` | Number of posts from the "Videos" tab, 1–5. TikTok renders only 6 result cards for guests, so later posts cannot be opened for comments |
 | `--output` | `output/tiktok_<keyword>_<ts>.json` | Result path |
 | `--browser-channel` | `chrome` | `chrome`, `msedge` or `chromium` (bundled) |
 | `--profile-dir` | `.browser-profile` | Persistent browser profile (cookies are reused between runs) |

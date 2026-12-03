@@ -12,6 +12,10 @@ def default_output_path(keyword: str, now: datetime | None = None) -> Path:
     return Path("output") / f"tiktok_{slug}_{now:%Y%m%d_%H%M%S}.json"
 
 
+# TikTok renders only 6 result cards for guests; posts beyond that cannot be opened for comments
+MAX_VIDEOS = 5
+
+
 @dataclass
 class Config:
     keyword: str = "travel"

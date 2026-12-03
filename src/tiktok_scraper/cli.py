@@ -6,7 +6,7 @@ import logging
 import sys
 from pathlib import Path
 
-from tiktok_scraper.config import Config
+from tiktok_scraper.config import MAX_VIDEOS, Config
 from tiktok_scraper.scraper import Scraper
 
 EXIT_OK, EXIT_FATAL, EXIT_PARTIAL, EXIT_INTERRUPTED = 0, 1, 2, 130
@@ -20,7 +20,9 @@ def build_parser() -> argparse.ArgumentParser:
         "from intercepted TikTok web API responses.",
     )
     p.add_argument("--keyword", default=d.keyword, help=f"search query (default: {d.keyword!r})")
-    p.add_argument("--videos", type=int, default=d.videos, help=f"posts to collect (default: {d.videos})")
+    p.add_argument(
+        "--videos", type=int, default=d.videos, help=f"posts to collect, 1-{MAX_VIDEOS} (default: {d.videos})"
+    )
     p.add_argument(
         "--output", type=Path, help="result JSON path (default: output/tiktok_<keyword>_<ts>.json)"
     )
@@ -55,8 +57,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.videos < 1:
-        print("--videos must be >= 1", file=sys.stderr)
+    if not 1 <= args.videos <= MAX_VIDEOS:
+        print(f"--videos must be between 1 and {MAX_VIDEOS}", file=sys.stderr)
         return EXIT_FATAL
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,
