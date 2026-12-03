@@ -58,9 +58,9 @@ uv run tiktok-scraper --keyword travel
 [step] videos-tab
 captured 5 posts from search API
 [step] video 1/5
-  7464712852234980630: 20 comments (total 9706)
+  7651278417266068769: 19 comments (total 549)
 ...
-Saved 5 videos, 86 comments in 12.2s → output/tiktok_travel_20261202_154930.json
+Saved 5 videos, 83 comments in 12.7s → output/tiktok_travel_20261203_155045.json
 ```
 
 | Option | Default | Description |
@@ -91,39 +91,41 @@ One JSON document per run. The full JSON Schema is in
 ```jsonc
 {
   "keyword": "travel",
-  "started_at": "2026-12-02T14:48:37Z", "finished_at": "2026-12-02T14:49:30Z",
+  "started_at": "2026-12-03T14:50:45Z", "finished_at": "2026-12-03T14:50:58Z",
   "requested_videos": 5, "collected_videos": 5,
   "source": {"search_endpoint": "/api/search/item/full/", "comment_endpoint": "/api/comment/list/"},
-  "notes": ["browser: chrome", "run duration: 52.3s", "..."],
+  "notes": ["existing browser profile reused (cookies/session kept between runs)", "browser: chrome", "run duration: 12.7s"],
   "errors": [],
   "videos": [
     {
       "position": 1,
-      "id": "7464712852234980630",
+      "id": "7651278417266068769",
       "post_type": "video",                       // or "photo" (image carousel)
-      "url": "https://www.tiktok.com/@best_spots_in/video/7464712852234980630",
-      "description": "travel the world 🌏 #travel #sunsetlover #fyp ",
-      "created_ts": 1738013904, "created_at": "2025-01-27T21:38:24Z",
+      "url": "https://www.tiktok.com/@laraaaws/video/7651278417266068769",
+      "description": "Sooo worth it 🤍 #foryou #switzerland #travel #dolomites #italy ",
+      "created_ts": 1781452084, "created_at": "2026-06-14T15:48:04Z",
       "language": "en",
-      "author": {"id": "7426798483163038753", "username": "best_spots_in", "nickname": "Best Spots in 🌍",
-                 "followers": 89400, "following": 28, "total_likes": 21000000, "video_count": 82, "verified": false,
-                 "avatar_url": "https://…", "bio": "…", "profile_url": "https://www.tiktok.com/@best_spots_in"},
-      "stats": {"likes": 4100000, "comments": 9706, "views": 23200000, "shares": 301100, "saves": 386500, "reposts": 0},
-      "hashtags": ["travel", "sunsetlover", "fyp"], "mentions": [],
-      "music": {"id": "…", "title": "original sound", "author": "…", "play_url": "https://…", "cover_url": "https://…"},
-      "media": {"duration": 8, "width": 576, "height": 1024, "cover": "https://…", "origin_cover": "https://…",
-                "dynamic_cover": "https://…", "play_url": "https://…", "download_url": null, "images": []},
-      "flags": {"is_ad": false, "comments_status": 0, "duet_enabled": true, "stitch_enabled": true, "...": "..."},
-      "comments_total": 9706, "comments_has_more": true, "comments_note": null,
+      "author": {"id": "106613560272625664", "username": "laraaaws", "nickname": "lara",
+                 "followers": 14600, "following": 641, "total_likes": 5200000, "video_count": 465, "verified": false,
+                 "avatar_url": "https://…", "bio": "…", "profile_url": "https://www.tiktok.com/@laraaaws"},
+      "stats": {"likes": 176200, "comments": 549, "views": 1000000, "shares": 13800, "saves": 37200, "reposts": 0},
+      "hashtags": ["foryou", "switzerland", "travel", "dolomites", "italy"], "mentions": [],
+      "music": {"id": "7182285600846088966", "title": "we are the people", "original": true, "duration": 37,
+                "play_url": "https://…", "cover_url": "https://…"},
+      "media": {"duration": 35, "width": 576, "height": 1024, "ratio": "540p", "cover": "https://…",
+                "origin_cover": "https://…", "dynamic_cover": "https://…", "play_url": "https://…",
+                "download_url": "https://…", "images": []},
+      "flags": {"is_ad": false, "comments_status": 0, "comments_disabled": false, "duet_enabled": true, "...": "..."},
+      "comments_total": 549, "comments_has_more": true, "comments_note": null,
       "comments": [
         {
-          "id": "7465341854516691742",
-          "video_id": "7464712852234980630",     // == parent videos[].id
-          "text": "The world is too expensive 😭",
-          "created_ts": 1738160422, "created_at": "2025-01-29T14:20:22Z",
-          "likes": 55480, "reply_count": 236, "language": "en",
+          "id": "7651547926636938006",
+          "video_id": "7651278417266068769",     // == parent videos[].id
+          "text": "I see traveling not as spending money but as investing them",
+          "created_ts": 1781514867, "created_at": "2026-06-15T09:14:27Z",
+          "likes": 15204, "reply_count": 13, "language": "en",
           "is_pinned": false, "liked_by_author": false,
-          "author": {"id": "13068846", "username": "annovajed", "nickname": "Dejavonna_", "avatar_url": "https://…"},
+          "author": {"id": "7339910466917680160", "username": "jakey0926", "nickname": "Jakey", "avatar_url": "https://…"},
           "raw": { /* original comment object */ }
         }
       ],

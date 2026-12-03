@@ -1,5 +1,5 @@
 [project]
-name = "tiktok-scraper"
+name = "tiktok-search-scraper"
 version = "0.1.0"
 description = "Collect public TikTok search videos and comments via Playwright network interception"
 readme = "README.md"

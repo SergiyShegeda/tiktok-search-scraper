@@ -187,7 +187,7 @@ wheels = [
 ]
 
 [[package]]
-name = "tiktok-scraper"
+name = "tiktok-search-scraper"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
