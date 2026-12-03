@@ -160,7 +160,7 @@ What happens in practice:
    - **Pacing**: the script waits until the page has made its own signed API call (home feed, Top results),
      pauses 0.5–1.5 s, and pastes the keyword. `--fast` drops the pauses and the home-feed wait.
      `--careful` switches to 2.5–4.5 s pauses and key-by-key typing at 120 ms/key. Navigation is strictly sequential through the real UI.
-   - `--disable-blink-features=AutomationControlled` is set, the viewport and locale are realistic,
+   - `--disable-blink-features=AutomationControlled` and `--mute-audio` are set, the viewport and locale are realistic,
      and there are no parallel sessions.
 3. **Distrusted profiles.** TikTok trusts some new device ids and not others: about half of the fresh
    profiles got empty search answers, and a distrusted profile stayed distrusted on later runs. The
@@ -187,7 +187,8 @@ What happens in practice:
 | Ads, LIVE cards, duplicates in the results | Skipped; the next real posts are taken |
 | Fewer than N posts | Scrolls for more results; otherwise saves what exists, note `only N of M`, exit 2 |
 | Comments turned off | Detected from the search API (`itemCommentStatus`, `item_control.can_comment`); 2 s wait, no error |
-| `comments: null` from the comment API | Empty list, `comments_note: "comments disabled or unavailable"` |
+| Comment request fails (network) | TikTok's page retries it by itself; the script waits up to 25 s, then records `timeout` |
+| `comments: null` although the post has comments | Recorded in `errors` (exit 2). Re-opening the post or loading its page does not refetch: TikTok serves the cached answer |
 | Content-warning screen over a post | If no comments arrive within 6 s, clicks **Watch** and keeps waiting |
 | Ad or LIVE between posts in the viewer | Presses "next" up to 3 times, then falls back to closing the viewer and clicking the card |
 | Photo (carousel) post | The next post is opened by its card, because the carousel has its own arrows |

@@ -39,7 +39,7 @@ async def launch(pw: Playwright, config: Config) -> tuple[BrowserContext, Page, 
         viewport={"width": 1366, "height": 900},
         locale=config.locale,
         slow_mo=config.slow_mo,
-        args=["--disable-blink-features=AutomationControlled"],
+        args=["--disable-blink-features=AutomationControlled", "--mute-audio"],
     )
     used = config.browser_channel if config.browser_channel != "chromium" else None
     # fall back to bundled Chromium only if the channel is missing: on a locked profile it could damage it

@@ -5,9 +5,7 @@ from tiktok_scraper.models import Run
 from tiktok_scraper.output import write_output
 from tiktok_scraper.parsers import parse_comments, parse_video
 
-SCHEMA = json.loads(
-    (Path(__file__).parents[1] / "schema/output.schema.json").read_text()
-)
+SCHEMA = json.loads((Path(__file__).parents[1] / "schema/output.schema.json").read_text())
 
 
 def build_run(search_payload, comment_payload) -> Run:

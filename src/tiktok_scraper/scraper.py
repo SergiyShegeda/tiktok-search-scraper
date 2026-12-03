@@ -20,7 +20,13 @@ from tiktok_scraper.interceptor import ApiCapture, EmptySearchResponse, select_i
 from tiktok_scraper.models import Run, RunError, Video
 from tiktok_scraper.navigator import Navigator
 from tiktok_scraper.output import write_output
-from tiktok_scraper.parsers import NOTE_COMMENTS_TURNED_OFF, parse_comments, parse_video, to_int
+from tiktok_scraper.parsers import (
+    NOTE_COMMENTS_DISABLED,
+    NOTE_COMMENTS_TURNED_OFF,
+    parse_comments,
+    parse_video,
+    to_int,
+)
 
 log = logging.getLogger(__name__)
 T = TypeVar("T")
@@ -265,6 +271,15 @@ class Scraper:
         video.comments, video.comments_total, video.comments_has_more, video.comments_note = parse_comments(
             payload, video.id
         )
+        expected = video.stats.get("comments") or 0
+        if not video.comments and video.comments_note == NOTE_COMMENTS_DISABLED and expected:
+            # re-opening the post does not help: TikTok serves the same answer from its client cache
+            self._comments_failed(
+                video,
+                NOTE_COMMENTS_DISABLED,
+                f"comment API returned no comments although the post has {expected}",
+            )
+            return
         batch = 1
         while cfg.more_comments and video.comments_has_more and batch <= cfg.max_extra_comment_batches:
             try:
