@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# IDE / local
+.idea/
+.DS_Store
+
+# Runtime artifacts (browser profile, debug dumps)
+.browser-profile*/
+debug/
+*.har
+
+# Playwright MCP artifacts
+.playwright-mcp/
+
+# Results (keep committed sample)
+output/*.json
+!output/sample_*.json
+
+# Local development tooling (Spec Kit docs, Claude Code / MCP settings)
+specs/
+.specify/
+.claude/
+.mcp.json

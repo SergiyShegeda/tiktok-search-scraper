@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TikTok search collection result",
+  "type": "object",
+  "required": ["keyword", "started_at", "finished_at", "requested_videos", "collected_videos", "notes", "errors", "videos"],
+  "properties": {
+    "keyword": {"type": "string"},
+    "started_at": {"type": "string", "format": "date-time"},
+    "finished_at": {"type": "string", "format": "date-time"},
+    "requested_videos": {"type": "integer"},
+    "collected_videos": {"type": "integer"},
+    "source": {"type": "object"},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "errors": {"type": "array", "items": {"type": "object", "required": ["stage", "message"],
+      "properties": {"stage": {"type": "string"}, "video_id": {"type": ["string", "null"]}, "message": {"type": "string"}}}},
+    "videos": {"type": "array", "items": {"$ref": "#/$defs/video"}}
+  },
+  "$defs": {
+    "author": {
+      "type": "object",
+      "required": ["id", "username", "nickname", "profile_url"],
+      "properties": {
+        "id": {"type": ["string", "null"]}, "username": {"type": ["string", "null"]}, "nickname": {"type": ["string", "null"]},
+        "sec_uid": {"type": ["string", "null"]}, "avatar_url": {"type": ["string", "null"]}, "verified": {"type": ["boolean", "null"]},
+        "bio": {"type": ["string", "null"]}, "followers": {"type": ["integer", "null"]}, "following": {"type": ["integer", "null"]},
+        "total_likes": {"type": ["integer", "null"]}, "video_count": {"type": ["integer", "null"]}, "profile_url": {"type": ["string", "null"]}
+      }
+    },
+    "comment": {
+      "type": "object",
+      "required": ["id", "video_id", "text", "created_ts", "created_at", "likes", "author", "raw"],
+      "properties": {
+        "id": {"type": "string"}, "video_id": {"type": "string"}, "text": {"type": "string"},
+        "created_ts": {"type": ["integer", "null"]}, "created_at": {"type": ["string", "null"]},
+        "likes": {"type": ["integer", "null"]}, "reply_count": {"type": ["integer", "null"]},
+        "language": {"type": ["string", "null"]}, "is_pinned": {"type": "boolean"}, "liked_by_author": {"type": ["boolean", "null"]},
+        "author": {"$ref": "#/$defs/author"}, "raw": {"type": "object"}
+      }
+    },
+    "video": {
+      "type": "object",
+      "required": ["position", "id", "post_type", "url", "description", "created_ts", "created_at", "author", "stats", "media", "comments", "raw"],
+      "properties": {
+        "position": {"type": "integer"}, "id": {"type": "string"}, "post_type": {"enum": ["video", "photo"]},
+        "url": {"type": "string"}, "description": {"type": "string"},
+        "created_ts": {"type": ["integer", "null"]}, "created_at": {"type": ["string", "null"]}, "language": {"type": ["string", "null"]},
+        "author": {"$ref": "#/$defs/author"},
+        "stats": {"type": "object", "properties": {
+          "likes": {"type": ["integer", "null"]}, "comments": {"type": ["integer", "null"]}, "views": {"type": ["integer", "null"]},
+          "shares": {"type": ["integer", "null"]}, "saves": {"type": ["integer", "null"]}, "reposts": {"type": ["integer", "null"]}}},
+        "hashtags": {"type": "array", "items": {"type": "string"}},
+        "mentions": {"type": "array", "items": {"type": "string"}},
+        "music": {"type": ["object", "null"]},
+        "media": {"type": "object", "properties": {
+          "duration": {"type": ["integer", "null"]}, "width": {"type": ["integer", "null"]}, "height": {"type": ["integer", "null"]},
+          "ratio": {"type": ["string", "null"]}, "cover": {"type": ["string", "null"]}, "origin_cover": {"type": ["string", "null"]},
+          "dynamic_cover": {"type": ["string", "null"]}, "play_url": {"type": ["string", "null"]}, "download_url": {"type": ["string", "null"]},
+          "images": {"type": "array", "items": {"type": "string"}}}},
+        "flags": {"type": "object"},
+        "comments_total": {"type": ["integer", "null"]},
+        "comments_has_more": {"type": "boolean"},
+        "comments_note": {"type": ["string", "null"]},
+        "comments": {"type": "array", "items": {"$ref": "#/$defs/comment"}},
+        "raw": {"type": "object"}
+      }
+    }
+  }
+}
